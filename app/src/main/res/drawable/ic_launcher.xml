@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : ic_launcher.xml
+    Description : Icône de lancement de l'application
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@color/primary" />
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/ic_wallet"
+        android:bottom="18dp"
+        android:left="18dp"
+        android:right="18dp"
+        android:top="18dp" />
+</layer-list>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : menu_dashboard.xml
+    Description : Menu d'options du tableau de bord
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/menu_parametres"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_refresh"
+        android:title="@string/menu_actualiser"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_about"
+        android:title="@string/menu_a_propos"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_logout"
+        android:title="@string/menu_deconnexion"
+        app:showAsAction="never" />
+</menu>

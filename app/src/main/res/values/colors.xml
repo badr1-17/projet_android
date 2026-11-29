@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : colors.xml
+    Description : Palette de couleurs centralisée de l'application
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<resources>
+    <color name="primary">#1B7F5C</color>
+    <color name="primary_dark">#12583F</color>
+    <color name="accent">#F4A300</color>
+    <color name="fond">#F4F7F6</color>
+    <color name="blanc">#FFFFFF</color>
+    <color name="texte_principal">#1F2933</color>
+    <color name="texte_secondaire">#6B7785</color>
+    <color name="rouge_depense">#D64545</color>
+    <color name="vert_revenu">#2E9E6B</color>
+    <color name="gris_bordure">#D5DCE0</color>
+    <color name="rouge_clair">#FBE3E3</color>
+    <color name="vert_clair">#DDF3E8</color>
+</resources>

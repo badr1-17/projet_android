@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : bg_icon_depense.xml
+    Description : Shape : pastille ronde rouge clair (dépense)
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/rouge_clair" />
+</shape>

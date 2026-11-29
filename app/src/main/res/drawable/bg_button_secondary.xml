@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : bg_button_secondary.xml
+    Description : Shape : bouton secondaire avec bordure
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/blanc" />
+    <stroke android:width="1.5dp" android:color="@color/primary" />
+    <corners android:radius="10dp" />
+</shape>

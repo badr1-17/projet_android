@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : menu_history.xml
+    Description : Menu d'options de l'historique (tri et filtres)
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_reset_filtres"
+        android:title="@string/menu_reset_filtres"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_inverser_tri"
+        android:title="@string/menu_inverser_tri"
+        app:showAsAction="never" />
+</menu>

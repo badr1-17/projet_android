@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : menu_membre_popup.xml
+    Description : PopupMenu d'un membre de la famille (modifier, supprimer)
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/popup_membre_modifier" android:title="@string/action_modifier" />
+    <item android:id="@+id/popup_membre_supprimer" android:title="@string/action_supprimer" />
+</menu>

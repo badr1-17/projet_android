@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : activity_statistics.xml
+    Description : Statistiques : graphiques et récapitulatif (F8) - TableLayout
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                style="@style/Texte.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:text="@string/label_periode" />
+
+            <Spinner
+                android:id="@+id/spPeriode"
+                android:layout_width="match_parent"
+                android:layout_height="48dp" />
+
+            <TextView
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/recap_titre" />
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:padding="12dp"
+                android:stretchColumns="1">
+
+                <TableRow android:paddingBottom="6dp">
+
+                    <TextView
+                        android:text="@string/label_revenus"
+                        android:textColor="@color/texte_secondaire" />
+
+                    <TextView
+                        android:id="@+id/tvStatRevenus"
+                        android:gravity="end"
+                        android:textColor="@color/vert_revenu"
+                        android:textStyle="bold" />
+                </TableRow>
+
+                <TableRow android:paddingBottom="6dp">
+
+                    <TextView
+                        android:text="@string/label_depenses"
+                        android:textColor="@color/texte_secondaire" />
+
+                    <TextView
+                        android:id="@+id/tvStatDepenses"
+                        android:gravity="end"
+                        android:textColor="@color/rouge_depense"
+                        android:textStyle="bold" />
+                </TableRow>
+
+                <TableRow android:paddingBottom="6dp">
+
+                    <TextView
+                        android:text="@string/label_solde_simple"
+                        android:textColor="@color/texte_secondaire" />
+
+                    <TextView
+                        android:id="@+id/tvStatSolde"
+                        android:gravity="end"
+                        android:textColor="@color/texte_principal"
+                        android:textStyle="bold" />
+                </TableRow>
+
+                <TableRow>
+
+                    <TextView
+                        android:text="@string/label_nb_transactions"
+                        android:textColor="@color/texte_secondaire" />
+
+                    <TextView
+                        android:id="@+id/tvStatNombre"
+                        android:gravity="end"
+                        android:textColor="@color/texte_principal"
+                        android:textStyle="bold" />
+                </TableRow>
+            </TableLayout>
+
+            <TextView
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/graph_categories" />
+
+            <com.emsi.budgetfamilial.view.ChartView
+                android:id="@+id/chartCategories"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card" />
+
+            <TextView
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/graph_mensuel" />
+
+            <com.emsi.budgetfamilial.view.ChartView
+                android:id="@+id/chartMois"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

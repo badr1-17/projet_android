@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : activity_dashboard.xml
+    Description : Interface du tableau de bord (F2) - LinearLayout et TableLayout
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_toolbar" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tvBienvenue"
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_solde"
+                    android:textColor="@color/texte_secondaire" />
+
+                <TextView
+                    android:id="@+id/tvSolde"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/primary"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:stretchColumns="0,1,2">
+
+                    <TableRow>
+
+                        <TextView
+                            android:text="@string/label_revenus"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:text="@string/label_depenses"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:text="@string/label_budget_restant"
+                            android:textColor="@color/texte_secondaire"
+                            android:textSize="12sp" />
+                    </TableRow>
+
+                    <TableRow>
+
+                        <TextView
+                            android:id="@+id/tvRevenus"
+                            android:textColor="@color/vert_revenu"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDepenses"
+                            android:textColor="@color/rouge_depense"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvBudgetRestant"
+                            android:textColor="@color/texte_principal"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </TableRow>
+                </TableLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvAlerte"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/alerte_budget_depasse"
+                android:textColor="@color/rouge_depense"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/acces_rapide" />
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:stretchColumns="*">
+
+                <TableRow>
+
+                    <Button
+                        android:id="@+id/btnDepense"
+                        android:layout_margin="4dp"
+                        android:text="@string/btn_depense" />
+
+                    <Button
+                        android:id="@+id/btnRevenu"
+                        android:layout_margin="4dp"
+                        android:text="@string/btn_revenu" />
+
+                    <Button
+                        android:id="@+id/btnHistorique"
+                        android:layout_margin="4dp"
+                        android:text="@string/btn_historique" />
+                </TableRow>
+
+                <TableRow>
+
+                    <Button
+                        android:id="@+id/btnBudget"
+                        style="@style/Widget.Budget.Button.Secondaire"
+                        android:layout_margin="4dp"
+                        android:text="@string/btn_budget" />
+
+                    <Button
+                        android:id="@+id/btnStatistiques"
+                        style="@style/Widget.Budget.Button.Secondaire"
+                        android:layout_margin="4dp"
+                        android:text="@string/btn_statistiques" />
+
+                    <Button
+                        android:id="@+id/btnMembres"
+                        style="@style/Widget.Budget.Button.Secondaire"
+                        android:layout_margin="4dp"
+                        android:text="@string/btn_membres" />
+                </TableRow>
+            </TableLayout>
+
+            <TextView
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/derniere_transactions" />
+
+            <LinearLayout
+                android:id="@+id/llDernieres"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/tvAucune"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="12dp"
+                android:text="@string/aucune_transaction"
+                android:textColor="@color/texte_secondaire"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

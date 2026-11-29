@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : strings.xml
+    Description : Tous les textes de l'application (centralisés)
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<resources>
+    <string name="app_name">Budget Familial</string>
+
+    <!-- Actions communes -->
+    <string name="action_enregistrer">Enregistrer</string>
+    <string name="action_annuler">Annuler</string>
+    <string name="action_supprimer">Supprimer</string>
+    <string name="action_modifier">Modifier</string>
+    <string name="action_details">Détails</string>
+    <string name="action_fermer">Fermer</string>
+    <string name="action_oui">Oui</string>
+    <string name="action_non">Non</string>
+    <string name="filtre_tous">Tous</string>
+    <string name="filtre_toutes">Toutes</string>
+    <string name="erreur_champ_requis">Ce champ est obligatoire</string>
+    <string name="erreur_email_invalide">Adresse e-mail invalide</string>
+    <string name="erreur_montant_invalide">Montant invalide (doit être supérieur à 0)</string>
+    <string name="erreur_mdp_court">6 caractères minimum</string>
+    <string name="label_montant">Montant</string>
+    <string name="hint_montant">0.00</string>
+    <string name="label_categorie">Catégorie</string>
+    <string name="label_membre">Membre concerné</string>
+    <string name="label_date">Date</string>
+    <string name="label_heure">Heure</string>
+    <string name="hint_note">Note (facultatif)</string>
+    <string name="label_periode">Période</string>
+    <string name="label_type">Type</string>
+    <string name="type_depense_singulier">Dépense</string>
+    <string name="type_revenu_singulier">Revenu</string>
+
+    <!-- F1 : Authentification -->
+    <string name="login_sous_titre">Gérez le budget de votre famille</string>
+    <string name="hint_email">Adresse e-mail</string>
+    <string name="hint_mot_de_passe">Mot de passe</string>
+    <string name="btn_se_connecter">Se connecter</string>
+    <string name="lien_creer_compte">Pas de compte ? Créer un compte</string>
+    <string name="login_compte_test">Compte de test : demo@famille.ma / 123456</string>
+    <string name="login_erreur_identifiants">E-mail ou mot de passe incorrect</string>
+    <string name="titre_inscription">Créer un compte famille</string>
+    <string name="hint_nom_famille">Nom de la famille</string>
+    <string name="hint_confirmation">Confirmer le mot de passe</string>
+    <string name="check_conditions">J\'accepte les conditions d\'utilisation</string>
+    <string name="btn_sinscrire">S\'inscrire</string>
+    <string name="erreur_mdp_different">Les mots de passe ne correspondent pas</string>
+    <string name="erreur_conditions">Veuillez accepter les conditions d\'utilisation</string>
+    <string name="erreur_email_existe">Cette adresse e-mail est déjà utilisée</string>
+    <string name="inscription_ok">Compte créé avec succès</string>
+
+    <!-- F2 : Tableau de bord -->
+    <string name="titre_dashboard">Tableau de bord</string>
+    <string name="bienvenue">Bonjour, %1$s</string>
+    <string name="label_solde">Solde du mois</string>
+    <string name="label_revenus">Revenus</string>
+    <string name="label_depenses">Dépenses</string>
+    <string name="label_budget_restant">Budget restant</string>
+    <string name="acces_rapide">Accès rapide</string>
+    <string name="derniere_transactions">Dernières transactions</string>
+    <string name="btn_depense">+ Dépense</string>
+    <string name="btn_revenu">+ Revenu</string>
+    <string name="btn_historique">Historique</string>
+    <string name="btn_budget">Budget</string>
+    <string name="btn_statistiques">Statistiques</string>
+    <string name="btn_membres">Membres</string>
+    <string name="alerte_budget_depasse">⚠ Budget mensuel dépassé</string>
+    <string name="aucune_transaction">Aucune transaction</string>
+    <string name="menu_parametres">Paramètres</string>
+    <string name="menu_actualiser">Actualiser</string>
+    <string name="menu_a_propos">À propos</string>
+    <string name="menu_deconnexion">Se déconnecter</string>
+    <string name="a_propos_message">Application de gestion des dépenses et du budget familial.\nTP1 – Développement Mobile (EMSI)\nVersion 1.0 : interfaces graphiques et données fictives.</string>
+    <string name="donnees_actualisees">Données actualisées</string>
+    <string name="dialog_deconnexion_titre">Déconnexion</string>
+    <string name="dialog_deconnexion_msg">Voulez-vous vraiment vous déconnecter ?</string>
+
+    <!-- F3 : Ajout d'une dépense -->
+    <string name="titre_ajout_depense">Ajouter une dépense</string>
+    <string name="titre_modif_depense">Modifier la dépense</string>
+    <string name="label_mode_paiement">Mode de paiement</string>
+    <string name="mode_especes">Espèces</string>
+    <string name="mode_carte">Carte bancaire</string>
+    <string name="mode_virement">Virement</string>
+    <string name="check_recurrente">Dépense récurrente (chaque mois)</string>
+    <string name="depense_enregistree">Dépense enregistrée</string>
+    <string name="depense_modifiee">Dépense modifiée</string>
+
+    <!-- F4 : Ajout d'un revenu -->
+    <string name="titre_ajout_revenu">Ajouter un revenu</string>
+    <string name="titre_modif_revenu">Modifier le revenu</string>
+    <string name="label_source">Source du revenu</string>
+    <string name="source_salaire">Salaire</string>
+    <string name="source_aide">Aide</string>
+    <string name="source_autre">Autre</string>
+    <string name="revenu_enregistre">Revenu enregistré</string>
+    <string name="revenu_modifie">Revenu modifié</string>
+
+    <!-- F5 : Historique -->
+    <string name="titre_historique">Historique</string>
+    <string name="historique_vide">Aucune transaction ne correspond aux filtres</string>
+    <string name="historique_total">%1$d transaction(s) – Solde : %2$s</string>
+    <string name="menu_reset_filtres">Réinitialiser les filtres</string>
+    <string name="menu_inverser_tri">Inverser le tri</string>
+    <string name="dialog_suppr_titre">Supprimer la transaction</string>
+    <string name="dialog_suppr_msg">Cette opération est définitive. Continuer ?</string>
+    <string name="transaction_supprimee">Transaction supprimée</string>
+    <string name="details_transaction">Type : %1$s\nCatégorie / source : %2$s\nMontant : %3$s\nDate : %4$s\nMembre : %5$s\nNote : %6$s</string>
+
+    <!-- F6 : Budget -->
+    <string name="titre_budget">Gestion du budget</string>
+    <string name="label_budget_global">Budget mensuel global</string>
+    <string name="btn_definir_budget">Définir</string>
+    <string name="budget_global_maj">Budget global mis à jour</string>
+    <string name="consommation_format">%1$s / %2$s (%3$d %%)</string>
+    <string name="alerte_depassement">⚠ Dépassement : %1$s</string>
+    <string name="dialog_budget_titre">Budget de la catégorie %1$s</string>
+    <string name="hint_budget">Nouveau budget</string>
+    <string name="budget_categorie_maj">Budget de la catégorie mis à jour</string>
+    <string name="label_categories_budget">Budget par catégorie</string>
+
+    <!-- F7 : Membres -->
+    <string name="titre_membres">Membres de la famille</string>
+    <string name="hint_nom_membre">Nom du membre</string>
+    <string name="label_role">Rôle</string>
+    <string name="role_parent">Parent</string>
+    <string name="role_enfant">Enfant</string>
+    <string name="btn_ajouter">Ajouter</string>
+    <string name="btn_mettre_a_jour">Mettre à jour</string>
+    <string name="btn_actions">Actions</string>
+    <string name="membre_selectionne">%1$s : %2$d dépense(s) pour un total de %3$s</string>
+    <string name="aucun_membre_selectionne">Sélectionnez un membre pour voir ses dépenses</string>
+    <string name="membre_ajoute">Membre ajouté</string>
+    <string name="membre_modifie">Membre modifié</string>
+    <string name="membre_supprime">Membre supprimé</string>
+    <string name="dialog_suppr_membre_msg">Supprimer ce membre ? Ses transactions seront conservées.</string>
+
+    <!-- F8 : Statistiques -->
+    <string name="titre_statistiques">Statistiques et rapports</string>
+    <string name="periode_toutes">Toutes les périodes</string>
+    <string name="graph_categories">Dépenses par catégorie</string>
+    <string name="graph_mensuel">Évolution mensuelle des dépenses</string>
+    <string name="recap_titre">Récapitulatif de la période</string>
+    <string name="label_solde_simple">Solde</string>
+    <string name="label_nb_transactions">Transactions</string>
+    <string name="graph_aucune_donnee">Aucune donnée</string>
+
+    <!-- F9 : Paramètres -->
+    <string name="titre_parametres">Paramètres et profil</string>
+    <string name="label_profil">Profil</string>
+    <string name="hint_nom">Nom</string>
+    <string name="label_devise">Devise</string>
+    <string name="check_alertes">Activer les alertes de budget</string>
+    <string name="btn_enregistrer_profil">Enregistrer le profil</string>
+    <string name="btn_changer_mdp">Changer le mot de passe</string>
+    <string name="dialog_mdp_titre">Nouveau mot de passe</string>
+    <string name="hint_nouveau_mdp">Nouveau mot de passe</string>
+    <string name="profil_enregistre">Profil enregistré</string>
+    <string name="mdp_modifie">Mot de passe modifié</string>
+    <string name="btn_deconnexion">Se déconnecter</string>
+
+    <!-- Listes déroulantes -->
+    <string-array name="array_filtre_type">
+        <item>@string/filtre_tous</item>
+        <item>@string/label_depenses</item>
+        <item>@string/label_revenus</item>
+    </string-array>
+    <string-array name="array_devises">
+        <item>MAD</item>
+        <item>EUR</item>
+        <item>USD</item>
+    </string-array>
+</resources>

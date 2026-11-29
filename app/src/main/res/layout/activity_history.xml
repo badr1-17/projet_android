@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Projet : Application mobile de gestion des dépenses et du budget familial
+    Fichier : activity_history.xml
+    Description : Historique des transactions avec filtres (F5) - FrameLayout
+    Responsable(s) :
+    - Haddouch Charaf Eddine
+    - Karroum Ayoub
+    - Majdane Badr
+    - Faik El Mehdi
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include layout="@layout/layout_toolbar" />
+
+    <TableLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/blanc"
+        android:padding="8dp"
+        android:stretchColumns="0,1">
+
+        <TableRow>
+
+            <Spinner
+                android:id="@+id/spType"
+                android:layout_height="48dp" />
+
+            <Spinner
+                android:id="@+id/spCategorie"
+                android:layout_height="48dp" />
+        </TableRow>
+
+        <TableRow>
+
+            <Spinner
+                android:id="@+id/spMembre"
+                android:layout_height="48dp" />
+
+            <Spinner
+                android:id="@+id/spMois"
+                android:layout_height="48dp" />
+        </TableRow>
+    </TableLayout>
+
+    <TextView
+        android:id="@+id/tvTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:textColor="@color/texte_secondaire"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/lvTransactions"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@null"
+            android:dividerHeight="0dp"
+            android:listSelector="@android:color/transparent" />
+
+        <TextView
+            android:id="@+id/tvVide"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:padding="24dp"
+            android:text="@string/historique_vide"
+            android:textColor="@color/texte_secondaire" />
+    </FrameLayout>
+</LinearLayout>
