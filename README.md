@@ -7,9 +7,7 @@ La base de données, les traitements asynchrones et les API Android viendront da
 **Groupe 1 / G3** : Haddouch Charaf Eddine, Karroum Ayoub, Majdane Badr, Faik El Mehdi
 
 ## Lancer le projet
-1. Android Studio (Hedgehog ou plus récent, JDK 17) → **File > Open** → dossier `BudgetFamilial`.
-2. Attendre la synchronisation Gradle, puis **Run ▶** (émulateur ou téléphone, Android 7.0 / API 24 minimum).
-3. Compte de test : `demo@famille.ma` / `123456` (ou créer un compte via « Créer un compte »).
+1. Compte de test : `demo@famille.ma` / `123456` .
 
 ## Correspondance avec la fiche de conception
 | Fonctionnalité | Activité(s) | Layout(s) |
@@ -47,11 +45,4 @@ Total : **10 activités**. La navigation et les données transmises (`putExtra`)
 4. Faire pivoter l'écran : `onPause → onStop → onDestroy` (isChangingConfigurations = true) puis un nouveau `onCreate`.
    Les données restent affichées car elles sont conservées dans `DataStore`.
 
-## Livrables
-- **Fiche de conception** : exporter le .docx en `fiche_de_conception_G3_Grp_1.pdf`.
-- **GitHub** : `git init`, `git add .`, `git commit -m "TP1 interfaces graphiques"`, puis `git remote add origin <lien>` et `git push -u origin main`.
-- **APK** : Android Studio → **Build > Build Bundle(s) / APK(s) > Build APK(s)** → `app/build/outputs/apk/debug/app-debug.apk`.
 
-## En-têtes de fichiers
-Chaque fichier Java/XML contient l'en-tête demandé (projet, fichier, description, responsables).
-Par défaut les 4 membres y figurent ; adaptez la liste selon qui a réellement développé chaque fichier.
