@@ -1,7 +1,7 @@
 /*
  * Projet : Application mobile de gestion des dépenses et du budget familial
  * Fichier : BudgetAdapter.java
- * Description : Adaptateur (ArrayAdapter) pour afficher le budget par catégorie
+ * Description : Adaptateur personnalisé (ArrayAdapter) : budget par catégorie avec ProgressBar
  * Responsable(s) :
  * - Haddouch Charaf Eddine
  * - Karroum Ayoub
@@ -26,7 +26,8 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.budgetfamilial.R;
-import com.emsi.budgetfamilial.data.DataStore;
+import com.emsi.budgetfamilial.data.DatabaseHelper;
+import com.emsi.budgetfamilial.util.Outils;
 
 import java.util.List;
 
@@ -36,12 +37,19 @@ public class BudgetAdapter extends ArrayAdapter<String> {
         void onModifier(String categorie);
     }
 
+    private final DatabaseHelper db;
+    private final int familleId;
     private final String mois;
+    private final String devise;
     private final OnModifierListener listener;
 
-    public BudgetAdapter(Context context, List<String> categories, String mois, OnModifierListener listener) {
+    public BudgetAdapter(Context context, List<String> categories, DatabaseHelper db, int familleId,
+                         String mois, OnModifierListener listener) {
         super(context, 0, categories);
+        this.db = db;
+        this.familleId = familleId;
         this.mois = mois;
+        this.devise = db.getDevise(familleId);
         this.listener = listener;
     }
 
@@ -60,14 +68,13 @@ public class BudgetAdapter extends ArrayAdapter<String> {
         ProgressBar pb = vue.findViewById(R.id.pbBudget);
         ImageButton btnModifier = vue.findViewById(R.id.btnModifierBudget);
 
-        DataStore store = DataStore.getInstance();
-        double budget = store.getBudgetCategorie(categorie);
-        double depense = store.depensesCategorie(categorie, mois);
+        double budget = db.getBudgetCategorie(familleId, categorie);
+        double depense = db.depensesCategorie(familleId, categorie, mois);
         int pourcentage = budget > 0 ? (int) Math.round(depense / budget * 100) : 0;
 
         tvCategorie.setText(categorie);
         tvMontants.setText(getContext().getString(R.string.consommation_format,
-                store.formater(depense), store.formater(budget), pourcentage));
+                Outils.formater(depense, devise), Outils.formater(budget, devise), pourcentage));
         pb.setProgress(Math.min(100, pourcentage));
 
         int couleur = pourcentage > 100 ? R.color.rouge_depense

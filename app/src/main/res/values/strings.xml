@@ -27,6 +27,7 @@
     <string name="erreur_email_invalide">Adresse e-mail invalide</string>
     <string name="erreur_montant_invalide">Montant invalide (doit être supérieur à 0)</string>
     <string name="erreur_mdp_court">6 caractères minimum</string>
+    <string name="erreur_enregistrement">Erreur lors de l\'enregistrement</string>
     <string name="label_montant">Montant</string>
     <string name="hint_montant">0.00</string>
     <string name="label_categorie">Catégorie</string>
@@ -78,7 +79,7 @@
     <string name="menu_actualiser">Actualiser</string>
     <string name="menu_a_propos">À propos</string>
     <string name="menu_deconnexion">Se déconnecter</string>
-    <string name="a_propos_message">Application de gestion des dépenses et du budget familial.\nTP1 – Développement Mobile (EMSI)\nVersion 1.0 : interfaces graphiques et données fictives.</string>
+    <string name="a_propos_message">Application de gestion des dépenses et du budget familial.\nDéveloppement Mobile (EMSI) – Groupe 1 / G3\nDonnées enregistrées dans une base SQLite.</string>
     <string name="donnees_actualisees">Données actualisées</string>
     <string name="dialog_deconnexion_titre">Déconnexion</string>
     <string name="dialog_deconnexion_msg">Voulez-vous vraiment vous déconnecter ?</string>
@@ -141,6 +142,7 @@
     <string name="membre_ajoute">Membre ajouté</string>
     <string name="membre_modifie">Membre modifié</string>
     <string name="membre_supprime">Membre supprimé</string>
+    <string name="dialog_suppr_titre_membre">Supprimer le membre</string>
     <string name="dialog_suppr_membre_msg">Supprimer ce membre ? Ses transactions seront conservées.</string>
 
     <!-- F8 : Statistiques -->
@@ -152,6 +154,9 @@
     <string name="label_solde_simple">Solde</string>
     <string name="label_nb_transactions">Transactions</string>
     <string name="graph_aucune_donnee">Aucune donnée</string>
+    <string name="btn_partager">Partager le rapport</string>
+    <string name="rapport_sujet">Rapport du budget familial</string>
+    <string name="rapport_texte">Rapport du budget familial (%1$s)\n- Revenus : %2$s\n- Dépenses : %3$s\n- Solde : %4$s\n- Nombre de transactions : %5$s</string>
 
     <!-- F9 : Paramètres -->
     <string name="titre_parametres">Paramètres et profil</string>
@@ -166,6 +171,21 @@
     <string name="profil_enregistre">Profil enregistré</string>
     <string name="mdp_modifie">Mot de passe modifié</string>
     <string name="btn_deconnexion">Se déconnecter</string>
+    <string name="titre_taux">Taux de change (API en ligne)</string>
+    <string name="btn_taux">Actualiser les taux de change</string>
+    <string name="taux_aucun">Appuyez sur le bouton pour charger les taux du jour.</string>
+    <string name="taux_chargement">Chargement en cours…</string>
+    <string name="connexion_ok">Connecté à Internet</string>
+    <string name="connexion_absente">Pas de connexion Internet</string>
+    <string name="erreur_pas_connexion">Impossible : aucune connexion Internet.</string>
+    <string name="erreur_reseau">Erreur de connexion au serveur. Réessayez plus tard.</string>
+    <string name="erreur_json">Réponse du serveur invalide.</string>
+
+    <!-- Notifications -->
+    <string name="notif_canal">Alertes de budget</string>
+    <string name="notif_titre">Budget dépassé</string>
+    <string name="notif_categorie">Le budget « %1$s » est dépassé pour %2$s.</string>
+    <string name="notif_global">Le budget mensuel global est dépassé pour %1$s.</string>
 
     <!-- Listes déroulantes -->
     <string-array name="array_filtre_type">

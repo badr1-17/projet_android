@@ -17,7 +17,6 @@ import android.util.Patterns;
 import android.widget.CheckBox;
 import android.widget.EditText;
 
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Utilisateur;
 
 public class RegisterActivity extends BaseActivity {
@@ -70,7 +69,7 @@ public class RegisterActivity extends BaseActivity {
             return;
         }
 
-        Utilisateur utilisateur = DataStore.getInstance().inscrire(nom, email, mdp);
+        Utilisateur utilisateur = db.inscrire(nom, email, mdp);
         if (utilisateur == null) {
             etEmail.setError(getString(R.string.erreur_email_existe));
             return;

@@ -11,6 +11,7 @@
 
 package com.emsi.budgetfamilial;
 
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.InputType;
@@ -24,18 +25,13 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 
-import android.content.Intent;
-
 import com.emsi.budgetfamilial.adapter.BudgetAdapter;
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Transaction;
+import com.emsi.budgetfamilial.util.Outils;
 
 import java.util.ArrayList;
-import java.util.List;
 
 public class BudgetActivity extends BaseActivity {
-
-    private final DataStore store = DataStore.getInstance();
 
     private EditText etBudgetGlobal;
     private ProgressBar pbGlobal;
@@ -52,7 +48,7 @@ public class BudgetActivity extends BaseActivity {
         configurerToolbar(R.string.titre_budget, true);
 
         mois = getIntent().getStringExtra(Constantes.EXTRA_MOIS);
-        if (mois == null) mois = store.moisCourant();
+        if (mois == null) mois = Outils.moisCourant();
 
         etBudgetGlobal = findViewById(R.id.etBudgetGlobal);
         pbGlobal = findViewById(R.id.pbGlobal);
@@ -61,16 +57,16 @@ public class BudgetActivity extends BaseActivity {
         lvBudgets = findViewById(R.id.lvBudgets);
         Button btnDefinir = findViewById(R.id.btnDefinirBudget);
 
-        etBudgetGlobal.setText(String.valueOf(store.getBudgetGlobal()));
+        etBudgetGlobal.setText(String.valueOf(db.getBudgetGlobal(familleId)));
 
-        adapter = new BudgetAdapter(this, new ArrayList<>(store.getCategoriesBudget()), mois,
-                this::modifierBudgetCategorie);
+        adapter = new BudgetAdapter(this, new ArrayList<>(db.getCategoriesBudget(familleId)), db, familleId,
+                mois, this::modifierBudgetCategorie);
         lvBudgets.setAdapter(adapter);
 
         // Clic sur une catégorie -> historique filtré (catégorie + mois transmis)
         lvBudgets.setOnItemClickListener((parent, view, position, id) -> {
             String categorie = adapter.getItem(position);
-            Intent intent = new Intent(this, HistoryActivity.class);
+            Intent intent = creerIntent(HistoryActivity.class);
             intent.putExtra(Constantes.EXTRA_CATEGORIE, categorie);
             intent.putExtra(Constantes.EXTRA_MOIS, mois);
             startActivity(intent);
@@ -79,7 +75,7 @@ public class BudgetActivity extends BaseActivity {
         btnDefinir.setOnClickListener(v -> {
             double valeur = lireMontant(etBudgetGlobal);
             if (valeur < 0) return;
-            store.setBudgetGlobal(valeur);
+            db.modifierBudgetGlobal(familleId, valeur);
             afficherToast(R.string.budget_global_maj);
             actualiser();
         });
@@ -92,8 +88,8 @@ public class BudgetActivity extends BaseActivity {
     }
 
     private void actualiser() {
-        double budget = store.getBudgetGlobal();
-        double depenses = store.total(Transaction.DEPENSE, mois);
+        double budget = db.getBudgetGlobal(familleId);
+        double depenses = db.total(familleId, Transaction.DEPENSE, mois);
         int pourcentage = budget > 0 ? (int) Math.round(depenses / budget * 100) : 0;
 
         pbGlobal.setProgress(Math.min(100, pourcentage));
@@ -101,20 +97,21 @@ public class BudgetActivity extends BaseActivity {
                 : (pourcentage >= 80 ? R.color.accent : R.color.primary);
         pbGlobal.setProgressTintList(ColorStateList.valueOf(ContextCompat.getColor(this, couleur)));
         tvConsommationGlobale.setText(getString(R.string.consommation_format,
-                store.formater(depenses), store.formater(budget), pourcentage));
+                formater(depenses), formater(budget), pourcentage));
 
         // Alerte : budget global ou budget de catégorie dépassé
         StringBuilder depassements = new StringBuilder();
-        if (depenses > budget) {
+        if (budget > 0 && depenses > budget) {
             depassements.append(getString(R.string.label_budget_global));
         }
-        for (String categorie : store.getCategoriesBudget()) {
-            if (store.depensesCategorie(categorie, mois) > store.getBudgetCategorie(categorie)) {
+        for (String categorie : db.getCategoriesBudget(familleId)) {
+            double budgetCategorie = db.getBudgetCategorie(familleId, categorie);
+            if (budgetCategorie > 0 && db.depensesCategorie(familleId, categorie, mois) > budgetCategorie) {
                 if (depassements.length() > 0) depassements.append(", ");
                 depassements.append(categorie);
             }
         }
-        if (store.isAlertesActives() && depassements.length() > 0) {
+        if (db.isAlertesActives(familleId) && depassements.length() > 0) {
             tvAlerte.setText(getString(R.string.alerte_depassement, depassements.toString()));
             tvAlerte.setVisibility(View.VISIBLE);
         } else {
@@ -129,7 +126,7 @@ public class BudgetActivity extends BaseActivity {
         final EditText saisie = new EditText(this);
         saisie.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         saisie.setHint(R.string.hint_budget);
-        saisie.setText(String.valueOf(store.getBudgetCategorie(categorie)));
+        saisie.setText(String.valueOf(db.getBudgetCategorie(familleId, categorie)));
 
         new AlertDialog.Builder(this)
                 .setTitle(getString(R.string.dialog_budget_titre, categorie))
@@ -137,7 +134,7 @@ public class BudgetActivity extends BaseActivity {
                 .setPositiveButton(R.string.action_enregistrer, (dialog, which) -> {
                     double valeur = lireMontant(saisie);
                     if (valeur < 0) return;
-                    store.setBudgetCategorie(categorie, valeur);
+                    db.modifierBudgetCategorie(familleId, categorie, valeur);
                     afficherToast(R.string.budget_categorie_maj);
                     actualiser();
                 })

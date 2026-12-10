@@ -11,6 +11,7 @@
 
 package com.emsi.budgetfamilial;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -20,12 +21,11 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Transaction;
+import com.emsi.budgetfamilial.util.NotificationHelper;
+import com.emsi.budgetfamilial.util.Outils;
 
 public class AddExpenseActivity extends BaseActivity {
-
-    private final DataStore store = DataStore.getInstance();
 
     private EditText etMontant;
     private EditText etNote;
@@ -56,16 +56,16 @@ public class AddExpenseActivity extends BaseActivity {
         cbRecurrente = findViewById(R.id.cbRecurrente);
 
         ArrayAdapter<String> adapterCategories = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, DataStore.CATEGORIES);
+                android.R.layout.simple_spinner_item, Constantes.CATEGORIES);
         adapterCategories.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spCategorie.setAdapter(adapterCategories);
 
         ArrayAdapter<String> adapterMembres = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, store.getNomsMembres());
+                android.R.layout.simple_spinner_item, db.getNomsMembres(familleId));
         adapterMembres.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spMembre.setAdapter(adapterMembres);
 
-        btnDate.setText(dateDuJour());
+        btnDate.setText(Outils.dateDuJour());
         btnHeure.setText(heureActuelle());
 
         if (transactionId != -1) {
@@ -80,7 +80,7 @@ public class AddExpenseActivity extends BaseActivity {
 
     /** Mode modification : pré-remplit le formulaire avec la transaction reçue. */
     private void remplirFormulaire() {
-        Transaction t = store.getTransaction(transactionId);
+        Transaction t = db.getTransaction(transactionId);
         if (t == null) {
             finish();
             return;
@@ -113,14 +113,19 @@ public class AddExpenseActivity extends BaseActivity {
 
         if (transactionId == -1) {
             Transaction t = new Transaction(0, Transaction.DEPENSE, montant, categorie, date, membre, note);
+            t.setFamilleId(familleId);
             t.setHeure(btnHeure.getText().toString());
             t.setModePaiement(mode);
             t.setRecurrente(cbRecurrente.isChecked());
-            store.ajouter(t);
+            if (db.ajouterTransaction(t) == -1) {
+                afficherToast(R.string.erreur_enregistrement);
+                return;
+            }
             afficherToast(R.string.depense_enregistree);
+            verifierBudget(categorie, date);
             retournerAuDashboard();
         } else {
-            Transaction t = store.getTransaction(transactionId);
+            Transaction t = db.getTransaction(transactionId);
             if (t == null) {
                 finish();
                 return;
@@ -133,10 +138,30 @@ public class AddExpenseActivity extends BaseActivity {
             t.setHeure(btnHeure.getText().toString());
             t.setModePaiement(mode);
             t.setRecurrente(cbRecurrente.isChecked());
-            store.modifier(t);
+            db.modifierTransaction(t);
             afficherToast(R.string.depense_modifiee);
+            verifierBudget(categorie, date);
             setResult(RESULT_OK);
             finish();   // retour à l'historique, qui se rafraîchit dans onResume()
+        }
+    }
+
+    /** Notification si le budget du mois (global ou de la catégorie) est dépassé. */
+    private void verifierBudget(String categorie, String date) {
+        if (!db.isAlertesActives(familleId)) return;
+        String mois = date.substring(3);   // jj/MM/aaaa -> MM/aaaa
+        String message = null;
+        if (db.depensesCategorie(familleId, categorie, mois) > db.getBudgetCategorie(familleId, categorie)
+                && db.getBudgetCategorie(familleId, categorie) > 0) {
+            message = getString(R.string.notif_categorie, categorie, mois);
+        } else if (db.total(familleId, Transaction.DEPENSE, mois) > db.getBudgetGlobal(familleId)
+                && db.getBudgetGlobal(familleId) > 0) {
+            message = getString(R.string.notif_global, mois);
+        }
+        if (message != null) {
+            Intent ouvrir = creerIntent(BudgetActivity.class);
+            ouvrir.putExtra(Constantes.EXTRA_MOIS, mois);
+            NotificationHelper.notifierDepassement(this, message, ouvrir);
         }
     }
 }

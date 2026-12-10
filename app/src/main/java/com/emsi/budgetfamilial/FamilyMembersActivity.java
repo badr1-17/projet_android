@@ -1,7 +1,7 @@
 /*
  * Projet : Application mobile de gestion des dépenses et du budget familial
  * Fichier : FamilyMembersActivity.java
- * Description : F7 - Gestion des membres de la famille (ListView, sélection, PopupMenu, AlertDialog)
+ * Description : F7 - Gestion des membres de la famille (SQLite + SimpleCursorAdapter, PopupMenu, AlertDialog)
  * Responsable(s) :
  * - Haddouch Charaf Eddine
  * - Karroum Ayoub
@@ -11,26 +11,20 @@
 
 package com.emsi.budgetfamilial;
 
+import android.database.Cursor;
 import android.os.Bundle;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.PopupMenu;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.SimpleCursorAdapter;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 
-import com.emsi.budgetfamilial.data.DataStore;
-import com.emsi.budgetfamilial.model.Membre;
-
-import java.util.ArrayList;
-
 public class FamilyMembersActivity extends BaseActivity {
-
-    private final DataStore store = DataStore.getInstance();
 
     private EditText etNomMembre;
     private RadioGroup rgRole;
@@ -38,9 +32,12 @@ public class FamilyMembersActivity extends BaseActivity {
     private Button btnActions;
     private TextView tvDetails;
     private ListView lvMembres;
-    private ArrayAdapter<Membre> adapter;
+    private SimpleCursorAdapter adapter;
 
-    private Membre selection = null;
+    // Membre sélectionné dans la liste (-1 = aucun)
+    private long idSelection = -1;
+    private String nomSelection;
+    private String roleSelection;
     private boolean modeModification = false;
 
     @Override
@@ -56,15 +53,21 @@ public class FamilyMembersActivity extends BaseActivity {
         tvDetails = findViewById(R.id.tvDetailsMembre);
         lvMembres = findViewById(R.id.lvMembres);
 
-        adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_single_choice,
-                new ArrayList<>(store.getMembres()));
+        // SimpleCursorAdapter : colonnes du Cursor (from) -> TextView de la ligne (to)
+        String[] from = {"nom", "role"};
+        int[] to = {android.R.id.text1, android.R.id.text2};
+        adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_activated_2,
+                db.afficherMembres(familleId), from, to, 0);
         lvMembres.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
         lvMembres.setAdapter(adapter);
 
-        // Sélection d'un élément -> affichage de ses informations
+        // Le paramètre id du clic correspond à la colonne _id du Cursor
         lvMembres.setOnItemClickListener((parent, view, position, id) -> {
-            selection = adapter.getItem(position);
-            btnActions.setEnabled(selection != null);
+            Cursor c = (Cursor) parent.getItemAtPosition(position);
+            idSelection = id;
+            nomSelection = c.getString(c.getColumnIndexOrThrow("nom"));
+            roleSelection = c.getString(c.getColumnIndexOrThrow("role"));
+            btnActions.setEnabled(true);
             afficherDetails();
         });
 
@@ -72,15 +75,20 @@ public class FamilyMembersActivity extends BaseActivity {
         btnActions.setOnClickListener(v -> afficherMenuActions());
     }
 
+    @Override
+    protected void onDestroy() {
+        if (adapter != null) adapter.changeCursor(null);   // ferme le Cursor
+        super.onDestroy();                                // ferme la base (BaseActivity)
+    }
+
     private void afficherDetails() {
-        if (selection == null) {
+        if (idSelection == -1) {
             tvDetails.setText(R.string.aucun_membre_selectionne);
             return;
         }
-        double total = store.depensesMembre(selection.getNom());
-        int nombre = store.nombreDepensesMembre(selection.getNom());
-        tvDetails.setText(getString(R.string.membre_selectionne,
-                selection.getNom(), nombre, store.formater(total)));
+        double total = db.depensesMembre(familleId, nomSelection);
+        int nombre = db.nombreDepensesMembre(familleId, nomSelection);
+        tvDetails.setText(getString(R.string.membre_selectionne, nomSelection, nombre, formater(total)));
     }
 
     private void validerFormulaire() {
@@ -89,18 +97,21 @@ public class FamilyMembersActivity extends BaseActivity {
             etNomMembre.setError(getString(R.string.erreur_champ_requis));
             return;
         }
-        int idRadio = rgRole.getCheckedRadioButtonId();
-        String role = ((RadioButton) findViewById(idRadio)).getText().toString();
+        RadioButton rb = findViewById(rgRole.getCheckedRadioButtonId());
+        String role = rb != null ? rb.getText().toString() : getString(R.string.role_parent);
 
-        if (modeModification && selection != null) {
-            store.modifierMembre(selection.getId(), nom, role);
+        if (modeModification && idSelection != -1) {
+            db.modifierMembre(familleId, idSelection, nomSelection, nom, role);
             afficherToast(R.string.membre_modifie);
         } else {
-            store.ajouterMembre(nom, role);
+            if (db.ajouterMembre(familleId, nom, role) == -1) {
+                afficherToast(R.string.erreur_enregistrement);
+                return;
+            }
             afficherToast(R.string.membre_ajoute);
         }
         reinitialiserFormulaire();
-        rafraichirListe();
+        actualiserListe();
     }
 
     private void reinitialiserFormulaire() {
@@ -110,28 +121,26 @@ public class FamilyMembersActivity extends BaseActivity {
         btnAjouter.setText(R.string.btn_ajouter);
     }
 
-    /** Actualise l'affichage après toute modification des données. */
-    private void rafraichirListe() {
-        adapter.clear();
-        adapter.addAll(store.getMembres());
-        adapter.notifyDataSetChanged();
+    /** Après INSERT, UPDATE ou DELETE : nouveau SELECT puis remplacement du Cursor. */
+    private void actualiserListe() {
+        adapter.changeCursor(db.afficherMembres(familleId));
         lvMembres.clearChoices();
-        selection = null;
+        idSelection = -1;
         btnActions.setEnabled(false);
         afficherDetails();
     }
 
     /** PopupMenu associé au bouton "Actions" (modifier / supprimer le membre sélectionné). */
     private void afficherMenuActions() {
-        if (selection == null) return;
+        if (idSelection == -1) return;
         PopupMenu popup = new PopupMenu(this, btnActions);
         popup.getMenuInflater().inflate(R.menu.menu_membre_popup, popup.getMenu());
         popup.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
             if (id == R.id.popup_membre_modifier) {
                 modeModification = true;
-                etNomMembre.setText(selection.getNom());
-                rgRole.check("Enfant".equals(selection.getRole()) ? R.id.rbEnfant : R.id.rbParent);
+                etNomMembre.setText(nomSelection);
+                rgRole.check(getString(R.string.role_enfant).equals(roleSelection) ? R.id.rbEnfant : R.id.rbParent);
                 btnAjouter.setText(R.string.btn_mettre_a_jour);
             } else if (id == R.id.popup_membre_supprimer) {
                 confirmerSuppression();
@@ -141,17 +150,18 @@ public class FamilyMembersActivity extends BaseActivity {
         popup.show();
     }
 
+    /** AlertDialog de confirmation avant la suppression. */
     private void confirmerSuppression() {
-        final Membre cible = selection;
-        if (cible == null) return;
+        final long cible = idSelection;
+        if (cible == -1) return;
         new AlertDialog.Builder(this)
-                .setTitle(R.string.dialog_suppr_titre)
+                .setTitle(R.string.dialog_suppr_titre_membre)
                 .setMessage(R.string.dialog_suppr_membre_msg)
                 .setPositiveButton(R.string.action_supprimer, (dialog, which) -> {
-                    store.supprimerMembre(cible.getId());
+                    db.supprimerMembre(cible);
                     afficherToast(R.string.membre_supprime);
                     reinitialiserFormulaire();
-                    rafraichirListe();
+                    actualiserListe();
                 })
                 .setNegativeButton(R.string.action_annuler, null)
                 .show();

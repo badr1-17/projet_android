@@ -1,13 +1,14 @@
-# Budget Familial — TP1 Développement Mobile (EMSI)
+# Budget Familial — Projet Développement Mobile (EMSI)
 
 Application Android (Java + XML) de **gestion des dépenses et du budget familial**.
-Ce TP couvre uniquement les **interfaces graphiques** : les données sont fictives (en mémoire).
-La base de données, les traitements asynchrones et les API Android viendront dans les TP suivants.
+Les données sont enregistrées dans une **base SQLite** (elles restent après la fermeture de l'application).
 
 **Groupe 1 / G3** : Haddouch Charaf Eddine, Karroum Ayoub, Majdane Badr, Faik El Mehdi
 
 ## Lancer le projet
-1. Compte de test : `demo@famille.ma` / `123456` .
+1. Android Studio (Hedgehog ou plus récent, JDK 17) → **File > Open** → dossier `BudgetFamilial`.
+2. Attendre la synchronisation Gradle, puis **Run ▶** (émulateur ou téléphone, Android 7.0 / API 24 minimum).
+3. Compte de test : `demo@famille.ma` / `123456` (créé automatiquement au premier lancement), ou « Créer un compte ».
 
 ## Correspondance avec la fiche de conception
 | Fonctionnalité | Activité(s) | Layout(s) |
@@ -25,24 +26,36 @@ La base de données, les traitements asynchrones et les API Android viendront da
 Total : **10 activités**. La navigation et les données transmises (`putExtra`) suivent le tableau de la partie 2 de la fiche
 (clés dans `Constantes.java`).
 
-## Exigences du TP1 → où les trouver
-- **Composants** : TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ListView, ProgressBar.
-- **Conteneurs** : ConstraintLayout (login), LinearLayout, TableLayout (dashboard, historique, statistiques), FrameLayout (historique).
-- **Données fictives + adaptateurs** : `data/DataStore.java`, `adapter/TransactionAdapter.java`, `adapter/BudgetAdapter.java`, ArrayAdapter des Spinner/ListView.
-  Sélection d'un élément (membres) et actualisation après modification (`notifyDataSetChanged`).
-- **Intent + putExtra/getStringExtra** : Login → Dashboard → toutes les autres activités.
-- **Ressources** : `strings.xml`, `colors.xml`, `themes.xml`, drawables (shapes : `bg_button`, `bg_card`, `bg_input`…, vecteurs `ic_*`).
-- **Toolbar + Options Menu** : `layout_toolbar.xml`, `menu_dashboard.xml` (4 actions), `menu_history.xml` (2 actions).
-- **PopupMenu** : bouton « ⋮ » de chaque transaction (Historique) et bouton « Actions » (Membres).
-- **AlertDialog** : suppression, déconnexion, à propos, modification d'un budget, changement de mot de passe.
-- **DatePickerDialog / TimePickerDialog** : écrans dépense (date + heure) et revenu (date) — `BaseActivity`.
-- **Cycle de vie** : `DashboardActivity` redéfinit onStart, onResume, onPause, onStop, onDestroy avec des `Log.d`.
+## Cahier des charges → où le trouver dans le code
+| Exigence | Réalisation |
+|---|---|
+| Widgets et layouts | TextView, EditText, Button, ImageView, RadioButton, CheckBox, Spinner, ProgressBar ; ConstraintLayout, LinearLayout, TableLayout, FrameLayout, ScrollView |
+| Listes et adaptateurs | `adapter/TransactionAdapter` et `adapter/BudgetAdapter` (ArrayAdapter personnalisés), `SimpleCursorAdapter` dans `FamilyMembersActivity` |
+| Navigation | 10 activités, Intent explicites ; `BaseActivity.creerIntent()` transmet toujours `EXTRA_USER_ID` et `EXTRA_FAMILLE_ID` (clés dans `Constantes.java`) |
+| Menus et dialogues | Options Menu (`menu_dashboard`, `menu_history`), PopupMenu, AlertDialog de confirmation (suppression, déconnexion), DatePicker / TimePicker |
+| Persistance + CRUD | `data/DatabaseHelper.java` (SQLiteOpenHelper, ContentValues, Cursor, rawQuery) : tables famille, utilisateur, membre, transactions, budget |
+| Multithreading | `SettingsActivity.chargerTauxDeChange()` : appel réseau dans un `Thread`, `ProgressBar` pendant le chargement, résultat avec `runOnUiThread()` |
+| Réseau (API REST + JSON) | `network/ApiTauxDeChange.java` : `HttpURLConnection` GET sur `https://open.er-api.com/v6/latest/MAD`, lecture avec `JSONObject`, erreurs réseau / JSON gérées |
+| API Android native | Notifications : `util/NotificationHelper.java` (alerte quand un budget est dépassé après l'ajout d'une dépense) |
+| Intent implicite | `StatisticsActivity.partagerRapport()` : `Intent.ACTION_SEND` (partage du rapport par SMS, e-mail, WhatsApp…) |
+| BroadcastReceiver | `receiver/ConnexionReceiver.java` : détecte la perte / le retour d'Internet (écran Paramètres) |
+| Sécurité | Validation de toutes les saisies, mot de passe stocké haché (SHA-256), requêtes SQL avec `?`, permissions `INTERNET`, `ACCESS_NETWORK_STATE`, `POST_NOTIFICATIONS` (demandée à l'exécution) |
+
+## Voir la base de données
+Android Studio → **View > Tool Windows > App Inspection > Database Inspector** → `budget_familial.db`.
 
 ## Tester le cycle de vie et la rotation
 1. Ouvrir **Logcat**, filtrer sur le tag `CycleDeVie`.
 2. Se connecter : on voit `onCreate → onStart → onResume`.
 3. Ouvrir une autre activité puis revenir : `onPause → onStop` puis `onStart → onResume`.
 4. Faire pivoter l'écran : `onPause → onStop → onDestroy` (isChangingConfigurations = true) puis un nouveau `onCreate`.
-   Les données restent affichées car elles sont conservées dans `DataStore`.
+   Les données restent affichées car elles sont enregistrées dans la base SQLite.
 
+## Livrables
+- **Fiche de conception** : exporter le .docx en `fiche_de_conception_G3_Grp_1.pdf`.
+- **GitHub** : `git add .`, `git commit -m "..."`, `git push`.
+- **APK** : Android Studio → **Build > Build Bundle(s) / APK(s) > Build APK(s)** → `app/build/outputs/apk/debug/app-debug.apk`.
 
+## En-têtes de fichiers
+Chaque fichier Java/XML contient l'en-tête demandé (projet, fichier, description, responsables).
+Par défaut les 4 membres y figurent ; adaptez la liste selon qui a réellement développé chaque fichier.

@@ -19,12 +19,10 @@ import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Transaction;
+import com.emsi.budgetfamilial.util.Outils;
 
 public class AddIncomeActivity extends BaseActivity {
-
-    private final DataStore store = DataStore.getInstance();
 
     private EditText etMontant;
     private EditText etNote;
@@ -49,11 +47,11 @@ public class AddIncomeActivity extends BaseActivity {
         rgSource = findViewById(R.id.rgSource);
 
         ArrayAdapter<String> adapterMembres = new ArrayAdapter<>(this,
-                android.R.layout.simple_spinner_item, store.getNomsMembres());
+                android.R.layout.simple_spinner_item, db.getNomsMembres(familleId));
         adapterMembres.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spMembre.setAdapter(adapterMembres);
 
-        btnDate.setText(dateDuJour());
+        btnDate.setText(Outils.dateDuJour());
 
         if (transactionId != -1) {
             remplirFormulaire();
@@ -65,7 +63,7 @@ public class AddIncomeActivity extends BaseActivity {
     }
 
     private void remplirFormulaire() {
-        Transaction t = store.getTransaction(transactionId);
+        Transaction t = db.getTransaction(transactionId);
         if (t == null) {
             finish();
             return;
@@ -87,18 +85,23 @@ public class AddIncomeActivity extends BaseActivity {
         if (montant < 0) return;
 
         int idRadio = rgSource.getCheckedRadioButtonId();
-        String source = idRadio == -1 ? DataStore.SOURCES[2]
+        String source = idRadio == -1 ? Constantes.SOURCES[2]
                 : ((RadioButton) findViewById(idRadio)).getText().toString();
         String membre = spMembre.getSelectedItem().toString();
         String date = btnDate.getText().toString();
         String note = etNote.getText().toString().trim();
 
         if (transactionId == -1) {
-            store.ajouter(new Transaction(0, Transaction.REVENU, montant, source, date, membre, note));
+            Transaction t = new Transaction(0, Transaction.REVENU, montant, source, date, membre, note);
+            t.setFamilleId(familleId);
+            if (db.ajouterTransaction(t) == -1) {
+                afficherToast(R.string.erreur_enregistrement);
+                return;
+            }
             afficherToast(R.string.revenu_enregistre);
             retournerAuDashboard();
         } else {
-            Transaction t = store.getTransaction(transactionId);
+            Transaction t = db.getTransaction(transactionId);
             if (t == null) {
                 finish();
                 return;
@@ -108,7 +111,7 @@ public class AddIncomeActivity extends BaseActivity {
             t.setMembre(membre);
             t.setDate(date);
             t.setNote(note);
-            store.modifier(t);
+            db.modifierTransaction(t);
             afficherToast(R.string.revenu_modifie);
             setResult(RESULT_OK);
             finish();

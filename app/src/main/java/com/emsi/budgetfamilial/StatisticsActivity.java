@@ -1,7 +1,7 @@
 /*
  * Projet : Application mobile de gestion des dépenses et du budget familial
  * Fichier : StatisticsActivity.java
- * Description : F8 - Statistiques : récapitulatif (TableLayout) et graphiques en barres
+ * Description : F8 - Statistiques : récapitulatif (TableLayout), graphiques en barres, partage (Intent implicite)
  * Responsable(s) :
  * - Haddouch Charaf Eddine
  * - Karroum Ayoub
@@ -11,6 +11,7 @@
 
 package com.emsi.budgetfamilial;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -20,7 +21,6 @@ import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Transaction;
 import com.emsi.budgetfamilial.view.ChartView;
 
@@ -29,8 +29,6 @@ import java.util.List;
 import java.util.Map;
 
 public class StatisticsActivity extends BaseActivity {
-
-    private final DataStore store = DataStore.getInstance();
 
     private Spinner spPeriode;
     private TextView tvRevenus;
@@ -56,7 +54,7 @@ public class StatisticsActivity extends BaseActivity {
 
         List<String> periodes = new ArrayList<>();
         periodes.add(getString(R.string.periode_toutes));
-        periodes.addAll(store.moisDisponibles());
+        periodes.addAll(db.moisDisponibles(familleId));
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, periodes);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spPeriode.setAdapter(adapter);
@@ -73,6 +71,8 @@ public class StatisticsActivity extends BaseActivity {
             @Override
             public void onNothingSelected(AdapterView<?> parent) { }
         });
+
+        findViewById(R.id.btnPartager).setOnClickListener(v -> partagerRapport());
     }
 
     @Override
@@ -85,17 +85,17 @@ public class StatisticsActivity extends BaseActivity {
         String mois = spPeriode.getSelectedItemPosition() <= 0 ? null
                 : spPeriode.getSelectedItem().toString();
 
-        double revenus = store.total(Transaction.REVENU, mois);
-        double depenses = store.total(Transaction.DEPENSE, mois);
-        tvRevenus.setText(store.formater(revenus));
-        tvDepenses.setText(store.formater(depenses));
-        tvSolde.setText(store.formater(revenus - depenses));
-        tvNombre.setText(String.valueOf(store.nombreTransactions(mois)));
+        double revenus = db.total(familleId, Transaction.REVENU, mois);
+        double depenses = db.total(familleId, Transaction.DEPENSE, mois);
+        tvRevenus.setText(formater(revenus));
+        tvDepenses.setText(formater(depenses));
+        tvSolde.setText(formater(revenus - depenses));
+        tvNombre.setText(String.valueOf(db.nombreTransactions(familleId, mois)));
 
         // Graphique 1 : répartition des dépenses par catégorie sur la période choisie
-        remplirGraphique(chartCategories, store.depensesParCategorie(mois), R.color.primary);
+        remplirGraphique(chartCategories, db.depensesParCategorie(familleId, mois), R.color.primary);
         // Graphique 2 : évolution mensuelle des dépenses
-        remplirGraphique(chartMois, store.depensesParMois(), R.color.accent);
+        remplirGraphique(chartMois, db.depensesParMois(familleId), R.color.accent);
     }
 
     private void remplirGraphique(ChartView graphique, Map<String, Double> donnees, int couleurRes) {
@@ -103,5 +103,18 @@ public class StatisticsActivity extends BaseActivity {
         List<Float> valeurs = new ArrayList<>();
         for (Double d : donnees.values()) valeurs.add(d.floatValue());
         graphique.setDonnees(libelles, valeurs, ContextCompat.getColor(this, couleurRes));
+    }
+
+    /** Intent implicite : Android propose les applications capables de partager du texte. */
+    private void partagerRapport() {
+        String rapport = getString(R.string.rapport_texte,
+                spPeriode.getSelectedItem().toString(),
+                tvRevenus.getText(), tvDepenses.getText(), tvSolde.getText(), tvNombre.getText());
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.rapport_sujet));
+        intent.putExtra(Intent.EXTRA_TEXT, rapport);
+        startActivity(Intent.createChooser(intent, getString(R.string.btn_partager)));
     }
 }

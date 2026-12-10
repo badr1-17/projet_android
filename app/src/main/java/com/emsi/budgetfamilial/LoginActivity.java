@@ -19,7 +19,6 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Utilisateur;
 
 public class LoginActivity extends BaseActivity {
@@ -59,7 +58,8 @@ public class LoginActivity extends BaseActivity {
             return;
         }
 
-        Utilisateur utilisateur = DataStore.getInstance().connecter(email, motDePasse);
+        // Vérification des identifiants dans la base SQLite
+        Utilisateur utilisateur = db.connecter(email, motDePasse);
         if (utilisateur == null) {
             Toast.makeText(this, R.string.login_erreur_identifiants, Toast.LENGTH_LONG).show();
             return;

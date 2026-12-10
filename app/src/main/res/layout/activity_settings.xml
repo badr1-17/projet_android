@@ -94,12 +94,60 @@
                 android:layout_marginTop="8dp"
                 android:text="@string/btn_changer_mdp" />
 
+            <!-- Taux de change : API REST appelée dans un thread secondaire -->
+            <TextView
+                style="@style/Texte.Titre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/titre_taux" />
+
+            <TextView
+                android:id="@+id/tvConnexion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/connexion_absente"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_card"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/tvTaux"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/taux_aucun"
+                    android:textColor="@color/texte_principal" />
+
+                <ProgressBar
+                    android:id="@+id/pbTaux"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnTaux"
+                style="@style/Widget.Budget.Button.Secondaire"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/btn_taux" />
+
             <Button
                 android:id="@+id/btnDeconnexion"
                 style="@style/Widget.Budget.Button.Secondaire"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="24dp"
                 android:text="@string/btn_deconnexion"
                 android:textColor="@color/rouge_depense" />
         </LinearLayout>

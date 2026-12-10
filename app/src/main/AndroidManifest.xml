@@ -2,7 +2,7 @@
 <!--
     Projet : Application mobile de gestion des dépenses et du budget familial
     Fichier : AndroidManifest.xml
-    Description : Déclaration de l'application et de ses 10 activités
+    Description : Déclaration de l'application, de ses 10 activités et des permissions
     Responsable(s) :
     - Haddouch Charaf Eddine
     - Karroum Ayoub
@@ -10,6 +10,13 @@
     - Faik El Mehdi
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- API REST (taux de change) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Vérifier la connexion avant l'appel réseau (ConnexionReceiver) -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Notifications d'alerte de budget (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"

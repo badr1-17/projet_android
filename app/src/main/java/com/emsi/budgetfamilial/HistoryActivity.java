@@ -26,7 +26,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 
 import com.emsi.budgetfamilial.adapter.TransactionAdapter;
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Transaction;
 
 import java.util.ArrayList;
@@ -35,8 +34,6 @@ import java.util.Collections;
 import java.util.List;
 
 public class HistoryActivity extends BaseActivity {
-
-    private final DataStore store = DataStore.getInstance();
 
     private Spinner spType;
     private Spinner spCategorie;
@@ -69,20 +66,20 @@ public class HistoryActivity extends BaseActivity {
         // --- Spinner "catégorie" (Toutes + catégories de dépense + sources de revenu)
         List<String> categories = new ArrayList<>();
         categories.add(getString(R.string.filtre_toutes));
-        categories.addAll(Arrays.asList(DataStore.CATEGORIES));
-        categories.addAll(Arrays.asList(DataStore.SOURCES));
+        categories.addAll(Arrays.asList(Constantes.CATEGORIES));
+        categories.addAll(Arrays.asList(Constantes.SOURCES));
         spCategorie.setAdapter(creerAdapter(categories));
 
         // --- Spinner "membre"
         List<String> membres = new ArrayList<>();
         membres.add(getString(R.string.filtre_tous));
-        membres.addAll(store.getNomsMembres());
+        membres.addAll(db.getNomsMembres(familleId));
         spMembre.setAdapter(creerAdapter(membres));
 
         // --- Spinner "période" (mois disponibles)
         List<String> mois = new ArrayList<>();
         mois.add(getString(R.string.periode_toutes));
-        mois.addAll(store.moisDisponibles());
+        mois.addAll(db.moisDisponibles(familleId));
         spMois.setAdapter(creerAdapter(mois));
 
         // Pré-sélection si on arrive depuis l'écran Budget (catégorie + mois transmis)
@@ -90,7 +87,7 @@ public class HistoryActivity extends BaseActivity {
         selectionner(spMois, getIntent().getStringExtra(Constantes.EXTRA_MOIS));
 
         // --- Liste
-        adapter = new TransactionAdapter(this, new ArrayList<Transaction>(), this::afficherMenu);
+        adapter = new TransactionAdapter(this, new ArrayList<Transaction>(), db.getDevise(familleId), this::afficherMenu);
         lvTransactions.setAdapter(adapter);
         lvTransactions.setOnItemClickListener((parent, view, position, id) -> {
             Transaction t = adapter.getItem(position);
@@ -133,7 +130,7 @@ public class HistoryActivity extends BaseActivity {
         String mois = spMois.getSelectedItemPosition() <= 0 ? null
                 : spMois.getSelectedItem().toString();
 
-        List<Transaction> resultat = store.filtrer(type, categorie, membre, mois);
+        List<Transaction> resultat = db.filtrer(familleId, type, categorie, membre, mois);
         if (!plusRecentDabord) Collections.reverse(resultat);
 
         adapter.clear();
@@ -144,12 +141,12 @@ public class HistoryActivity extends BaseActivity {
         for (Transaction t : resultat) {
             solde += t.getType() == Transaction.REVENU ? t.getMontant() : -t.getMontant();
         }
-        tvTotal.setText(getString(R.string.historique_total, resultat.size(), store.formater(solde)));
+        tvTotal.setText(getString(R.string.historique_total, resultat.size(), formater(solde)));
     }
 
     private void ouvrirEdition(Transaction t) {
         Class<?> cible = t.getType() == Transaction.DEPENSE ? AddExpenseActivity.class : AddIncomeActivity.class;
-        Intent intent = new Intent(this, cible);
+        Intent intent = creerIntent(cible);
         intent.putExtra(Constantes.EXTRA_TRANSACTION_ID, t.getId());   // mode modification
         startActivity(intent);
     }
@@ -180,7 +177,7 @@ public class HistoryActivity extends BaseActivity {
         new AlertDialog.Builder(this)
                 .setTitle(R.string.action_details)
                 .setMessage(getString(R.string.details_transaction, type, t.getCategorie(),
-                        store.formater(t.getMontant()), date, t.getMembre(), note))
+                        formater(t.getMontant()), date, t.getMembre(), note))
                 .setPositiveButton(R.string.action_fermer, null)
                 .show();
     }
@@ -190,7 +187,7 @@ public class HistoryActivity extends BaseActivity {
                 .setTitle(R.string.dialog_suppr_titre)
                 .setMessage(R.string.dialog_suppr_msg)
                 .setPositiveButton(R.string.action_supprimer, (dialog, which) -> {
-                    store.supprimer(t.getId());
+                    db.supprimerTransaction(t.getId());
                     appliquerFiltres();
                     afficherToast(R.string.transaction_supprimee);
                 })

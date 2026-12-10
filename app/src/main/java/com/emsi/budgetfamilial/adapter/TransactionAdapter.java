@@ -25,8 +25,8 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.emsi.budgetfamilial.R;
-import com.emsi.budgetfamilial.data.DataStore;
 import com.emsi.budgetfamilial.model.Transaction;
+import com.emsi.budgetfamilial.util.Outils;
 
 import java.util.List;
 
@@ -37,10 +37,13 @@ public class TransactionAdapter extends ArrayAdapter<Transaction> {
         void onMenuClick(View ancre, Transaction transaction);
     }
 
+    private final String devise;
     private final OnMenuClickListener listener;
 
-    public TransactionAdapter(Context context, List<Transaction> donnees, OnMenuClickListener listener) {
+    public TransactionAdapter(Context context, List<Transaction> donnees, String devise,
+                              OnMenuClickListener listener) {
         super(context, 0, donnees);
+        this.devise = devise;
         this.listener = listener;
     }
 
@@ -60,7 +63,6 @@ public class TransactionAdapter extends ArrayAdapter<Transaction> {
         TextView tvMontant = vue.findViewById(R.id.tvMontant);
         final ImageButton btnMenu = vue.findViewById(R.id.btnMenu);
 
-        DataStore store = DataStore.getInstance();
         boolean depense = t.getType() == Transaction.DEPENSE;
 
         tvCategorie.setText(t.getCategorie());
@@ -68,12 +70,12 @@ public class TransactionAdapter extends ArrayAdapter<Transaction> {
         if (depense) {
             imgType.setImageResource(R.drawable.ic_arrow_up);
             imgType.setBackgroundResource(R.drawable.bg_icon_depense);
-            tvMontant.setText("- " + store.formater(t.getMontant()));
+            tvMontant.setText("- " + Outils.formater(t.getMontant(), devise));
             tvMontant.setTextColor(ContextCompat.getColor(getContext(), R.color.rouge_depense));
         } else {
             imgType.setImageResource(R.drawable.ic_arrow_down);
             imgType.setBackgroundResource(R.drawable.bg_icon_revenu);
-            tvMontant.setText("+ " + store.formater(t.getMontant()));
+            tvMontant.setText("+ " + Outils.formater(t.getMontant(), devise));
             tvMontant.setTextColor(ContextCompat.getColor(getContext(), R.color.vert_revenu));
         }
 

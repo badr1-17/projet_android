@@ -1,7 +1,8 @@
 /*
  * Projet : Application mobile de gestion des dépenses et du budget familial
  * Fichier : BaseActivity.java
- * Description : Activité de base : Toolbar, sélecteurs date/heure, dialogue de déconnexion, utilitaires
+ * Description : Activité de base : base de données, identifiants transmis, Toolbar,
+ *               sélecteurs date/heure, dialogue de déconnexion, utilitaires
  * Responsable(s) :
  * - Haddouch Charaf Eddine
  * - Karroum Ayoub
@@ -14,6 +15,7 @@ package com.emsi.budgetfamilial;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.content.Intent;
+import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
@@ -24,7 +26,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
-import com.emsi.budgetfamilial.data.DataStore;
+import com.emsi.budgetfamilial.data.DatabaseHelper;
+import com.emsi.budgetfamilial.util.Outils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -34,7 +37,37 @@ import java.util.Locale;
 
 public abstract class BaseActivity extends AppCompatActivity {
 
-    private static final SimpleDateFormat FORMAT_DATE = new SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE);
+    protected DatabaseHelper db;
+    protected int userId;
+    protected int familleId;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        db = new DatabaseHelper(this);
+        // Données transmises par l'activité précédente (putExtra)
+        userId = getIntent().getIntExtra(Constantes.EXTRA_USER_ID, -1);
+        familleId = getIntent().getIntExtra(Constantes.EXTRA_FAMILLE_ID, -1);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (db != null) db.close();
+        super.onDestroy();
+    }
+
+    /** Intent explicite qui transmet toujours l'utilisateur et la famille connectés. */
+    protected Intent creerIntent(Class<?> destination) {
+        Intent intent = new Intent(this, destination);
+        intent.putExtra(Constantes.EXTRA_USER_ID, userId);
+        intent.putExtra(Constantes.EXTRA_FAMILLE_ID, familleId);
+        return intent;
+    }
+
+    /** Montant formaté avec la devise de la famille (ex : "120.00 MAD"). */
+    protected String formater(double montant) {
+        return Outils.formater(montant, db.getDevise(familleId));
+    }
 
     /** Installe la Toolbar de l'écran (titre + bouton retour optionnel). */
     protected void configurerToolbar(int titreRes, boolean boutonRetour) {
@@ -88,10 +121,6 @@ public abstract class BaseActivity extends AppCompatActivity {
         }
     }
 
-    protected String dateDuJour() {
-        return FORMAT_DATE.format(new Date());
-    }
-
     protected String heureActuelle() {
         Calendar c = Calendar.getInstance();
         return String.format(Locale.FRANCE, "%02d:%02d", c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE));
@@ -101,7 +130,7 @@ public abstract class BaseActivity extends AppCompatActivity {
     protected void choisirDate(final Button bouton) {
         Calendar c = Calendar.getInstance();
         try {
-            Date d = FORMAT_DATE.parse(bouton.getText().toString());
+            Date d = new SimpleDateFormat("dd/MM/yyyy", Locale.FRANCE).parse(bouton.getText().toString());
             if (d != null) c.setTime(d);
         } catch (ParseException ignore) {
             // on garde la date du jour
@@ -133,7 +162,7 @@ public abstract class BaseActivity extends AppCompatActivity {
 
     /** Retour au tableau de bord (réutilise l'instance existante, qui se rafraîchit dans onResume). */
     protected void retournerAuDashboard() {
-        Intent intent = new Intent(this, DashboardActivity.class);
+        Intent intent = creerIntent(DashboardActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(intent);
         finish();
@@ -145,7 +174,6 @@ public abstract class BaseActivity extends AppCompatActivity {
                 .setTitle(R.string.dialog_deconnexion_titre)
                 .setMessage(R.string.dialog_deconnexion_msg)
                 .setPositiveButton(R.string.action_oui, (dialog, which) -> {
-                    DataStore.getInstance().deconnecter();
                     Intent intent = new Intent(BaseActivity.this, LoginActivity.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);

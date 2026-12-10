@@ -17,6 +17,7 @@ public class Transaction {
     public static final int REVENU = 1;
 
     private int id;
+    private int familleId;
     private int type;
     private double montant;
     private String categorie;   // catégorie (dépense) ou source (revenu)
@@ -40,6 +41,8 @@ public class Transaction {
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }
+    public int getFamilleId() { return familleId; }
+    public void setFamilleId(int familleId) { this.familleId = familleId; }
     public int getType() { return type; }
     public double getMontant() { return montant; }
     public void setMontant(double montant) { this.montant = montant; }
