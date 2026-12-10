@@ -4,9 +4,6 @@
     Fichier : activity_dashboard.xml
     Description : Interface du tableau de bord (F2) - LinearLayout et TableLayout
     Responsable(s) :
-    - Haddouch Charaf Eddine
-    - Karroum Ayoub
-    - Majdane Badr
     - Faik El Mehdi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

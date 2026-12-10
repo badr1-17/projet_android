@@ -3,9 +3,6 @@
  * Fichier : BudgetActivity.java
  * Description : F6 - Gestion du budget mensuel global et par catégorie, alerte de dépassement
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
  * - Faik El Mehdi
  */
 

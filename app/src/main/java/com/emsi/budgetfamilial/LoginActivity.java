@@ -4,9 +4,6 @@
  * Description : F1 - Écran de connexion (vérification des identifiants)
  * Responsable(s) :
  * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

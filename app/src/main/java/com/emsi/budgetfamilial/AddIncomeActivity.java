@@ -3,10 +3,7 @@
  * Fichier : AddIncomeActivity.java
  * Description : F4 - Ajout et modification d'un revenu
  * Responsable(s) :
- * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

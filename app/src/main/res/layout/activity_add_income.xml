@@ -4,10 +4,7 @@
     Fichier : activity_add_income.xml
     Description : Formulaire d'ajout / modification d'un revenu (F4)
     Responsable(s) :
-    - Haddouch Charaf Eddine
     - Karroum Ayoub
-    - Majdane Badr
-    - Faik El Mehdi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

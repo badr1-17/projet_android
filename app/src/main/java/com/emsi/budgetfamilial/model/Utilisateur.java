@@ -3,10 +3,7 @@
  * Fichier : Utilisateur.java
  * Description : Modèle : utilisateur connecté (lié à un compte famille)
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
  * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.model;

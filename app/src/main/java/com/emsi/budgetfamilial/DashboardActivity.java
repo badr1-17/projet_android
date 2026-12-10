@@ -3,9 +3,6 @@
  * Fichier : DashboardActivity.java
  * Description : F2 - Tableau de bord + redéfinition du cycle de vie (onStart, onResume, onPause, onStop, onDestroy)
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
  * - Faik El Mehdi
  */
 

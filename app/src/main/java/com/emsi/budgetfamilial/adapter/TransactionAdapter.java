@@ -3,10 +3,7 @@
  * Fichier : TransactionAdapter.java
  * Description : Adaptateur (ArrayAdapter) pour afficher une liste de transactions
  * Responsable(s) :
- * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.adapter;

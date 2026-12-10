@@ -3,9 +3,6 @@
  * Fichier : ChartView.java
  * Description : Vue personnalisée : diagramme en barres dessiné avec Canvas
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
  * - Faik El Mehdi
  */
 

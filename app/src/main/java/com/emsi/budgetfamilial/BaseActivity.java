@@ -4,10 +4,7 @@
  * Description : Activité de base : base de données, identifiants transmis, Toolbar,
  *               sélecteurs date/heure, dialogue de déconnexion, utilitaires
  * Responsable(s) :
- * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

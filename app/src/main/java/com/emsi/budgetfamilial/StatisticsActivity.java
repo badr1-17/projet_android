@@ -3,9 +3,6 @@
  * Fichier : StatisticsActivity.java
  * Description : F8 - Statistiques : récapitulatif (TableLayout), graphiques en barres, partage (Intent implicite)
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
  * - Faik El Mehdi
  */
 

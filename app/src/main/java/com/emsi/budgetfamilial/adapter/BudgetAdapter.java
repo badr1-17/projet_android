@@ -3,9 +3,6 @@
  * Fichier : BudgetAdapter.java
  * Description : Adaptateur personnalisé (ArrayAdapter) : budget par catégorie avec ProgressBar
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
  * - Faik El Mehdi
  */
 

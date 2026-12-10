@@ -3,10 +3,7 @@
  * Fichier : AddExpenseActivity.java
  * Description : F3 - Ajout et modification d'une dépense (DatePickerDialog, TimePickerDialog)
  * Responsable(s) :
- * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

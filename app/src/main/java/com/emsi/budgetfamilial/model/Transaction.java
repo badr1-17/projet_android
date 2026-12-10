@@ -3,10 +3,7 @@
  * Fichier : Transaction.java
  * Description : Modèle : une transaction (dépense ou revenu)
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
  * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.model;

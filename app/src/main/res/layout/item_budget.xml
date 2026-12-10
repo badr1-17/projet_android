@@ -4,9 +4,6 @@
     Fichier : item_budget.xml
     Description : Ligne du budget d'une catégorie avec barre de progression
     Responsable(s) :
-    - Haddouch Charaf Eddine
-    - Karroum Ayoub
-    - Majdane Badr
     - Faik El Mehdi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

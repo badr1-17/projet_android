@@ -4,10 +4,7 @@
     Fichier : activity_family_members.xml
     Description : Gestion des membres de la famille (F7)
     Responsable(s) :
-    - Haddouch Charaf Eddine
-    - Karroum Ayoub
     - Majdane Badr
-    - Faik El Mehdi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

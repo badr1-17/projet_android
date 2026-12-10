@@ -3,10 +3,7 @@
  * Fichier : HistoryActivity.java
  * Description : F5 - Historique : ListView, filtres, PopupMenu, AlertDialog de suppression
  * Responsable(s) :
- * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

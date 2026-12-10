@@ -4,10 +4,7 @@
     Fichier : layout_toolbar.xml
     Description : Toolbar commune incluse dans les écrans (titre + actions)
     Responsable(s) :
-    - Haddouch Charaf Eddine
     - Karroum Ayoub
-    - Majdane Badr
-    - Faik El Mehdi
 -->
 <androidx.appcompat.widget.Toolbar xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"

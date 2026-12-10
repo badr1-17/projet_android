@@ -4,10 +4,7 @@
     Fichier : menu_transaction_popup.xml
     Description : PopupMenu d'une transaction (détails, modifier, supprimer)
     Responsable(s) :
-    - Haddouch Charaf Eddine
     - Karroum Ayoub
-    - Majdane Badr
-    - Faik El Mehdi
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/popup_details" android:title="@string/action_details" />

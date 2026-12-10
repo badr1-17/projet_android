@@ -3,10 +3,7 @@
  * Fichier : DatabaseHelper.java
  * Description : Base de données SQLite (SQLiteOpenHelper) : création des tables et opérations CRUD
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
  * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.data;

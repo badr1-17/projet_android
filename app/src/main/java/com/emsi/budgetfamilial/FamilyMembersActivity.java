@@ -3,10 +3,7 @@
  * Fichier : FamilyMembersActivity.java
  * Description : F7 - Gestion des membres de la famille (SQLite + SimpleCursorAdapter, PopupMenu, AlertDialog)
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
  * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

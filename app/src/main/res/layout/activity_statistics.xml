@@ -4,9 +4,6 @@
     Fichier : activity_statistics.xml
     Description : Statistiques : graphiques et récapitulatif (F8) - TableLayout
     Responsable(s) :
-    - Haddouch Charaf Eddine
-    - Karroum Ayoub
-    - Majdane Badr
     - Faik El Mehdi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

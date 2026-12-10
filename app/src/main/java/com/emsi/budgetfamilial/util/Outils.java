@@ -5,8 +5,6 @@
  * Responsable(s) :
  * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.util;

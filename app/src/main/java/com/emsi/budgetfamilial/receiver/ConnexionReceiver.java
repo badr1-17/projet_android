@@ -5,9 +5,6 @@
  *               (utilisé par l'écran Paramètres pour activer / désactiver la mise à jour des taux)
  * Responsable(s) :
  * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.receiver;

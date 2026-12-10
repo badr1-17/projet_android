@@ -4,9 +4,6 @@
     Fichier : activity_budget.xml
     Description : Gestion du budget mensuel et par catégorie (F6)
     Responsable(s) :
-    - Haddouch Charaf Eddine
-    - Karroum Ayoub
-    - Majdane Badr
     - Faik El Mehdi
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"

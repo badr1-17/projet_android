@@ -4,9 +4,6 @@
     Fichier : menu_dashboard.xml
     Description : Menu d'options du tableau de bord
     Responsable(s) :
-    - Haddouch Charaf Eddine
-    - Karroum Ayoub
-    - Majdane Badr
     - Faik El Mehdi
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"

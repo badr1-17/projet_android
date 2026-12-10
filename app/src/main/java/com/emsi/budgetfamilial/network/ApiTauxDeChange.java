@@ -4,9 +4,6 @@
  * Description : Consommation d'une API REST (taux de change) et lecture de la réponse JSON
  * Responsable(s) :
  * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial.network;

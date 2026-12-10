@@ -5,9 +5,6 @@
  *               taux de change (API REST dans un thread secondaire + ProgressBar, BroadcastReceiver)
  * Responsable(s) :
  * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;

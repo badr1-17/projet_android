@@ -4,10 +4,7 @@
     Fichier : menu_history.xml
     Description : Menu d'options de l'historique (tri et filtres)
     Responsable(s) :
-    - Haddouch Charaf Eddine
     - Karroum Ayoub
-    - Majdane Badr
-    - Faik El Mehdi
 -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">

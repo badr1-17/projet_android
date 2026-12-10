@@ -3,9 +3,6 @@
  * Fichier : NotificationHelper.java
  * Description : API native Android - notification d'alerte en cas de dépassement du budget
  * Responsable(s) :
- * - Haddouch Charaf Eddine
- * - Karroum Ayoub
- * - Majdane Badr
  * - Faik El Mehdi
  */
 

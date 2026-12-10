@@ -3,10 +3,7 @@
  * Fichier : Constantes.java
  * Description : Constantes partagées : clés des Intent, catégories, sources de revenu
  * Responsable(s) :
- * - Haddouch Charaf Eddine
  * - Karroum Ayoub
- * - Majdane Badr
- * - Faik El Mehdi
  */
 
 package com.emsi.budgetfamilial;
